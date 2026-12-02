@@ -14,6 +14,7 @@ import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
 import org.springframework.boot.test.autoconfigure.orm.jpa.TestEntityManager;
 
 import com.example.blog_public.entity.RefreshToken;
+import com.example.blog_public.entity.Role;
 import com.example.blog_public.entity.User;
 
 @DataJpaTest 
@@ -29,6 +30,7 @@ public class RefreshTokenRepositoryTest
     void findByTokenHash_shouldReturnToken()
     {
         User user = new User();
+        user.setRole(Role.USER);
         user.setUsername("Charlie");
         user.setPassword("hashed");
 
@@ -65,6 +67,7 @@ public class RefreshTokenRepositoryTest
     void findByUserAndRevokedFalse_returnsOnlyActiveTokensForUser()
     {
         User user = new User();
+        user.setRole(Role.USER);
         user.setUsername("Charlie");
         user.setPassword("hashed");
 
@@ -101,6 +104,7 @@ public class RefreshTokenRepositoryTest
         User user = new User();
         user.setUsername("Charlie");
         user.setPassword("hashed");
+        user.setRole(Role.USER);
 
         RefreshToken activeToken = new RefreshToken();
         activeToken.setTokenHash("active-hash");

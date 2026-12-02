@@ -18,6 +18,7 @@ import org.testcontainers.junit.jupiter.Testcontainers;
 
 import com.example.blog_public.entity.Post;
 import com.example.blog_public.entity.PostVisibility;
+import com.example.blog_public.entity.Role;
 import com.example.blog_public.entity.User;
 
 
@@ -51,6 +52,7 @@ public class PostRepositoryIntegrationTest
         User author = new User();
         author.setUsername("integration_user");
         author.setPassword("password");
+        author.setRole(Role.USER);
         userRepository.save(author);
 
         Post post = new Post();

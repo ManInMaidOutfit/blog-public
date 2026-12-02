@@ -35,6 +35,7 @@ import org.springframework.security.core.context.SecurityContextHolder;
 
 import com.example.blog_public.entity.Post;
 import com.example.blog_public.entity.PostVisibility;
+import com.example.blog_public.entity.Role;
 import com.example.blog_public.entity.User;
 import com.example.blog_public.exception.PostNotFoundException;
 import com.example.blog_public.repository.PostRepository;
@@ -93,6 +94,7 @@ public class PostServiceTest
         privatePost.setVisibility(PostVisibility.PRIVATE);
         User user = new User();
         user.setUsername("Charlie");
+        user.setRole(Role.USER);
         user.setId(1L);
         privatePost.setAuthor(user);
 
@@ -136,8 +138,10 @@ public class PostServiceTest
     void findById_withPrivatePostAndOtherUser_throwsPostNotFound()
     {
         User user1 = new User();
+        user1.setRole(Role.USER);
         user1.setId(1L);
         User user2 = new User();
+        user2.setRole(Role.USER);
         user2.setUsername("Charlie");
         user2.setId(2L);
         Post privatePost = new Post();
@@ -198,6 +202,7 @@ public class PostServiceTest
         Post publicPost = new Post();
         Post ownPost = new Post();
         User author = new User();
+        author.setRole(Role.USER);
         author.setUsername("Charlie");
 
         publicPost.setVisibility(PostVisibility.PUBLIC);

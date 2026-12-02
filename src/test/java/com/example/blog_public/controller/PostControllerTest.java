@@ -26,6 +26,7 @@ import com.example.blog_public.config.SecurityConfig;
 import com.example.blog_public.dto.PostRequest;
 import com.example.blog_public.entity.Post;
 import com.example.blog_public.entity.PostVisibility;
+import com.example.blog_public.entity.Role;
 import com.example.blog_public.entity.User;
 import com.example.blog_public.exception.PostNotFoundException;
 import com.example.blog_public.security.CustomUserDetailsService;
@@ -62,6 +63,7 @@ public class PostControllerTest
         User author = new User();
         author.setId(100L);
         author.setUsername("Charlie");
+        author.setRole(Role.USER);
 
         Post post = new Post();
         post.setId(1L);
@@ -117,6 +119,7 @@ public class PostControllerTest
         """;
 
         User user = new User();
+        user.setRole(Role.USER);
         user.setId(1L);
         user.setUsername("Charlie");
 
@@ -142,6 +145,7 @@ public class PostControllerTest
     void findById_whenPublic_returnsOkAndJson() throws Exception
     {
         User user  = new User();
+        user.setRole(Role.USER);
         user.setId(10L);
 
         Post publicPost = new Post();
@@ -186,6 +190,7 @@ public class PostControllerTest
         """;
 
         User user = new User();
+        user.setRole(Role.USER);
         user.setId(100L);
         user.setUsername("Charlie");
 

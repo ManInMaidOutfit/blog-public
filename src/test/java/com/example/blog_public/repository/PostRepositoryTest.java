@@ -13,6 +13,7 @@ import org.springframework.boot.test.autoconfigure.orm.jpa.TestEntityManager;
 
 import com.example.blog_public.entity.Post;
 import com.example.blog_public.entity.PostVisibility;
+import com.example.blog_public.entity.Role;
 import com.example.blog_public.entity.User;
 
 @DataJpaTest 
@@ -109,6 +110,7 @@ public class PostRepositoryTest
         User user = new User();
         user.setUsername(username);
         user.setPassword(password);
+        user.setRole(Role.USER);
         entityManager.persist(user);
 
         return user;
